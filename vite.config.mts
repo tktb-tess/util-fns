@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite-plus';
+import { defineConfig, type UserConfig } from 'vite-plus';
 
 const fileNames: readonly string[] = [
   'async_worker',
@@ -21,14 +21,33 @@ const fileNames: readonly string[] = [
   'index',
 ];
 
-export default defineConfig((env) => {
+const getFormat = () => {
+  const format = process.env['AKN_BUILD_FORMAT'];
+
+  if (format === 'esm' || format === 'iife') {
+    return format;
+  }
+
+  return 'esm';
+};
+
+export default defineConfig((_env): UserConfig => {
+  const format = getFormat();
+
+  const entry = format === 'esm' ? fileNames.map((name) => `lib/${name}.ts`) : ['lib/index.ts'];
+  const name = format === 'iife' ? 'UtilFns' : undefined;
+  const outDir = `dist/${format}`;
+
   return {
     pack: {
-      entry: fileNames.map((name) => `lib/${name}.ts`),
-      dts: { tsc: { build: true } },
-      format: ['esm'],
-      outDir: 'dist/esm',
+      tsconfig: './tsconfig.app.json',
+      entry,
+      dts: true,
+      format: [format],
+      outDir,
       platform: 'neutral',
+      minify: true,
+      outputOptions: { name },
     },
     fmt: {
       useTabs: false,

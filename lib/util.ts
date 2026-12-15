@@ -1,4 +1,4 @@
-import { getTextEncoder } from "./encoder";
+import { getTextEncoder } from './encoder';
 
 /**
  * A polyfill for `Promise.withResolvers()`
@@ -58,8 +58,8 @@ export function encodeRFC3986URIComponent(URIComponent: string | number | boolea
  * @returns
  */
 export function decodeRFC3986URIComponent(encodedURIComponent: string) {
-  if (encodedURIComponent.includes("+")) {
-    throw URIError("an input string must not include `+`");
+  if (encodedURIComponent.includes('+')) {
+    throw URIError('an input string must not include `+`');
   }
   return decodeURIComponent(encodedURIComponent);
 }
@@ -91,7 +91,7 @@ export function setTimeoutPromise<T>(callback: () => T, delay?: number): Promise
  */
 export function nullableStrictAt<T>(array: T[], index: number) {
   if (index < -array.length || index >= array.length) {
-    throw RangeError("`index` is out of range");
+    throw RangeError('`index` is out of range');
   }
 
   const v = array.at(index);
@@ -108,7 +108,7 @@ export function strictAt<T extends {}>(array: T[], index: number) {
   const v = nullableStrictAt(array, index);
 
   if (v == null) {
-    throw TypeError("value is nullish");
+    throw TypeError('value is nullish');
   }
 
   return v;
@@ -143,8 +143,8 @@ export function createWorker(
   onerror?: (ev: ErrorEvent) => void,
 ) {
   const strMessage = `self.onmessage=${onmessage};`;
-  const strError = onerror ? `self.onerror=${onerror};` : "";
-  const workerStr = `(()=>{${strMessage}${strError}})();`.replace(/\s+/g, "\x20");
+  const strError = onerror ? `self.onerror=${onerror};` : '';
+  const workerStr = `(()=>{${strMessage}${strError}})();`.replace(/\s+/g, '\x20');
   const dataUrl = `data:text/javascript;charset=utf-8,${encodeURIComponent(workerStr)}`;
   return new Worker(dataUrl);
 }

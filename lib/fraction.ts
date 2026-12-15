@@ -1,13 +1,13 @@
-import { __set_name_to_class } from "./inner_helpers";
-import { exEuclidean } from "./math";
+import { __set_name_to_class } from './inner_helpers';
+import { exEuclidean } from './math';
 
 export interface RationalData {
-  type: "Rational";
+  type: 'Rational';
   /** `[numerator, denominator]` */
   value: [string, string];
 }
 
-const NAME = "Rational";
+const NAME = 'Rational';
 
 /**
  * Fraction (rational) class
@@ -193,8 +193,8 @@ export class Rational {
 
   toJSON(): RationalData {
     return {
-      type: "Rational",
-      value: ["0x" + this.#num.toString(16), "0x" + this.#denom.toString(16)],
+      type: 'Rational',
+      value: ['0x' + this.#num.toString(16), '0x' + this.#denom.toString(16)],
     };
   }
 
@@ -219,14 +219,14 @@ export class Rational {
     const res = regex.exec(fracStr);
 
     if (!res) {
-      throw Error("cannot parse");
+      throw Error('cannot parse');
     }
 
     const n_ = res.at(1);
     const d_ = res.at(2);
 
     if (!n_ || !d_) {
-      throw Error("cannot parse");
+      throw Error('cannot parse');
     }
 
     return new Rational(BigInt(n_), BigInt(d_));

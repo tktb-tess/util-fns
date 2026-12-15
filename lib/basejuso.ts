@@ -1,5 +1,5 @@
-import { getDTable, getETable } from "./basejuso_table";
-import type { BitLength } from "./basejuso_table";
+import { getDTable, getETable } from './basejuso_table';
+import type { BitLength } from './basejuso_table';
 
 const BITS_PER_CHAR = 14;
 const BITS_PER_BYTE = 8;
@@ -8,7 +8,7 @@ const BITS_PER_CHAR_SHORT = 6;
 export function toBaseJuso(bin: Uint8Array) {
   let u14 = 0;
   let u14Count = 0;
-  let str = "";
+  let str = '';
   const table = getETable();
 
   // 14 bit 毎にまとめる
@@ -20,7 +20,7 @@ export function toBaseJuso(bin: Uint8Array) {
 
       if (u14Count === BITS_PER_CHAR) {
         const letr = table[BITS_PER_CHAR].at(u14);
-        if (letr == null) throw TypeError("unexpected");
+        if (letr == null) throw TypeError('unexpected');
         str += letr;
         u14 = 0;
         u14Count = 0;
@@ -35,7 +35,7 @@ export function toBaseJuso(bin: Uint8Array) {
     u14 = u14 << (bits - u14Count);
     const letr = table[bits].at(u14);
     if (letr == null) {
-      throw TypeError("unexpected");
+      throw TypeError('unexpected');
     }
     str += letr;
   }
@@ -63,7 +63,7 @@ export function fromBaseJuso(baseJuso: string) {
       const u6 = table[BITS_PER_CHAR_SHORT][letr];
 
       if (u6 == null) {
-        throw TypeError("unexpected");
+        throw TypeError('unexpected');
       }
       length = BITS_PER_CHAR_SHORT;
       u14or6 = u6;

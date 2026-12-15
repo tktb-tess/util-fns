@@ -18,8 +18,8 @@ export function residue(n: bigint, modulo: bigint): bigint {
  *
  */
 export function modPow(base: bigint, exponent: bigint, modulo: bigint): bigint {
-  if (modulo < 1n) throw RangeError("`mod` must be positive");
-  if (exponent < 0n) throw RangeError("`exponent` must not be negative");
+  if (modulo < 1n) throw RangeError('`mod` must be positive');
+  if (exponent < 0n) throw RangeError('`exponent` must not be negative');
 
   base = residue(base, modulo);
 

@@ -3,10 +3,10 @@ import type {
   WorkerFailedResult,
   ID,
   WorkerMessage,
-} from "./async_worker_type";
-import { __set_name_to_class } from "./inner_helpers";
+} from './async_worker_type';
+import { __set_name_to_class } from './inner_helpers';
 
-const NAME = "AsyncWorker";
+const NAME = 'AsyncWorker';
 
 let count = 0n;
 
@@ -55,8 +55,8 @@ export class AsyncWorker<TPost = unknown, TRecv = unknown> {
         reject(ev.error);
       };
 
-      this.#worker.addEventListener("message", onMessage, { signal });
-      this.#worker.addEventListener("error", onError, { signal });
+      this.#worker.addEventListener('message', onMessage, { signal });
+      this.#worker.addEventListener('error', onError, { signal });
 
       const msg = {
         value: message,

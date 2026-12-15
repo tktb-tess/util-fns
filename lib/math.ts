@@ -1,4 +1,4 @@
-export { residue, modPow } from "./mod_pow";
+export { residue, modPow } from './mod_pow';
 
 /**
  * Extended Euclidean algorithm \
@@ -136,7 +136,7 @@ export function rot64(value: bigint, rot: bigint) {
  */
 export function jacobiSymbol(a: bigint, n: bigint) {
   if (n < 1n || (n & 1n) === 0n) {
-    throw RangeError("`n` is out of range");
+    throw RangeError('`n` is out of range');
   }
 
   while (a < 0n) {

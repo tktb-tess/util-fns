@@ -21,21 +21,21 @@ export function isDeepStrictEqual(a: unknown, b: unknown) {
   if (aName !== bName) return false;
 
   if (
-    typeof a === "string" ||
-    typeof a === "bigint" ||
-    typeof a === "boolean" ||
-    typeof a === "symbol" ||
+    typeof a === 'string' ||
+    typeof a === 'bigint' ||
+    typeof a === 'boolean' ||
+    typeof a === 'symbol' ||
     a == null
   ) {
     return a === b;
   }
 
-  if (typeof a === "number") {
+  if (typeof a === 'number') {
     return a === b || (a !== a && b !== b);
   }
 
   // Function
-  if (typeof a === "function") {
+  if (typeof a === 'function') {
     return false;
   }
 
@@ -68,7 +68,7 @@ export function isDeepStrictEqual(a: unknown, b: unknown) {
   }
 
   // normal Object
-  if (aName === "[object Object]") {
+  if (aName === '[object Object]') {
     const a_ = a as Record<string, unknown>;
     const b_ = b as Record<string, unknown>;
     const aKeys: readonly string[] = Object.keys(a_);

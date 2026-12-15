@@ -94,10 +94,10 @@
   },
   "scripts": {
     "dev": "vp dev -m esm",
-    "build:esm": "vp pack -m esm",
-    "build:iife": "vp pack -m iife",
+    "build:esm": "AKN_BUILD_FORMAT=esm vp pack",
+    "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
     "build": "tsc && pnpm run build:esm && pnpm run build:iife",
-    "test": "vp test run --mode esm",
+    "test": "vp test run",
     "typecheck": "tsc --noEmit",
     "pack-lib": "pnpm run build && pnpm pack --out pkg/%s.tgz"
   },

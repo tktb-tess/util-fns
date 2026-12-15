@@ -1,4 +1,4 @@
-import { modPow } from "./mod_pow";
+import { modPow } from './mod_pow';
 
 /**
  * 最下位ビットから連続する0の数を返す (64bit)
@@ -57,7 +57,7 @@ function getExponent(r: bigint, get64: () => bigint) {
       return lowExp;
     }
   }
-  throw Error("loop exceeded limit");
+  throw Error('loop exceeded limit');
 }
 
 /**
@@ -88,7 +88,7 @@ export function floatRng(getRandU64: () => bigint) {
     const ans = new Float64Array(buffer)[0];
 
     if (ans == null) {
-      throw Error("unexpected");
+      throw Error('unexpected');
     }
 
     return ans;
@@ -105,7 +105,7 @@ export function floatRng(getRandU64: () => bigint) {
       }
     }
 
-    throw Error("Loop limit exceeded");
+    throw Error('Loop limit exceeded');
   };
 }
 
@@ -117,20 +117,20 @@ export function floatRng(getRandU64: () => bigint) {
  *
  */
 export function getRandBIByBitLength(length: number, fixed = false) {
-  if (!Number.isFinite(length)) throw RangeError("`length` is not a valid number");
-  if (length <= 0) throw RangeError("`length` must be positive");
+  if (!Number.isFinite(length)) throw RangeError('`length` is not a valid number');
+  if (length <= 0) throw RangeError('`length` must be positive');
 
   const byteLen = Math.ceil(length / 8);
   const buf = crypto.getRandomValues(new Uint8Array(byteLen));
   let result = buf
-    .reduce((acc, cur) => acc + cur.toString(2).padStart(8, "0"), "")
+    .reduce((acc, cur) => acc + cur.toString(2).padStart(8, '0'), '')
     .slice(0, length);
 
   if (fixed) {
-    result = result.replace(/^\d/, "1");
+    result = result.replace(/^\d/, '1');
   }
 
-  return BigInt("0b" + result);
+  return BigInt('0b' + result);
 }
 
 /**
@@ -141,7 +141,7 @@ export function getRandBIByBitLength(length: number, fixed = false) {
  */
 export function getRandBIByRange(min: bigint, max: bigint) {
   if (min >= max) {
-    throw RangeError("`min` must be smaller than `max`");
+    throw RangeError('`min` must be smaller than `max`');
   }
   const diff = max - min;
   const bitLength = diff.toString(2).length;
@@ -155,7 +155,7 @@ export function getRandBIByRange(min: bigint, max: bigint) {
         return res % diff;
       }
     }
-    throw Error("Failed to generate a random bigint");
+    throw Error('Failed to generate a random bigint');
   })();
 
   return min + res;

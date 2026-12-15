@@ -6,7 +6,7 @@
  */
 export function toOct(bin: Uint8Array) {
   if (bin.length % 3 !== 0) {
-    throw SyntaxError("The array length of input must be multiples of 3");
+    throw SyntaxError('The array length of input must be multiples of 3');
   }
 
   const u24bits = Uint32Array.from({ length: bin.length / 3 }, (_, i) => {
@@ -17,7 +17,7 @@ export function toOct(bin: Uint8Array) {
     }, 0);
   });
 
-  return u24bits.reduce((acc, cur24bit) => acc + cur24bit.toString(8).padStart(8, "0"), "");
+  return u24bits.reduce((acc, cur24bit) => acc + cur24bit.toString(8).padStart(8, '0'), '');
 }
 
 /**
@@ -27,7 +27,7 @@ export function toOct(bin: Uint8Array) {
  */
 export function fromOct(oct: string) {
   if ((oct.length & 7) !== 0) {
-    throw SyntaxError("A string length must be multiples of 8");
+    throw SyntaxError('A string length must be multiples of 8');
   }
 
   const lim = oct.length >>> 3;
