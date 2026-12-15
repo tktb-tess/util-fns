@@ -2,12 +2,17 @@
   "name": "@tktb-tess/util-fns",
   "version": "0.13.9",
   "description": "Utility functions for personal use",
+  "homepage": "https://github.com/tktb-tess/util-fns/blob/main/README.md",
+  "license": "MIT",
+  "author": "Tessyrrhaqt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tktb-tess/util-fns.git"
+  },
   "files": [
     "dist"
   ],
   "type": "module",
-  "author": "Tessyrrhaqt",
-  "license": "MIT",
   "browser": "./dist/iife/bundle.min.js",
   "exports": {
     ".": {
@@ -87,30 +92,23 @@
       "import": "./dist/esm/xoshiro_minimal.js"
     }
   },
-  "engines": {
-    "node": ">=22",
-    "pnpm": ">=10"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/tktb-tess/util-fns.git"
-  },
-  "homepage": "https://github.com/tktb-tess/util-fns/blob/main/README.md",
   "scripts": {
-    "dev": "vite -m esm",
-    "build:esm": "vite build -m esm",
-    "build:iife": "vite build -m iife",
+    "dev": "vp dev -m esm",
+    "build:esm": "vp pack -m esm",
+    "build:iife": "vp pack -m iife",
     "build": "tsc && pnpm run build:esm && pnpm run build:iife",
-    "test": "vitest run --mode esm",
+    "test": "vp test run --mode esm",
     "typecheck": "tsc --noEmit",
     "pack-lib": "pnpm run build && pnpm pack --out pkg/%s.tgz"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.12",
     "typescript": "^6.0.3",
     "unplugin-dts": "^1.1.2",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "unplugin-raw": "^0.8.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
   },
   "devEngines": {
     "packageManager": {
@@ -118,6 +116,10 @@
       "version": "12.21.0",
       "onFail": "download"
     }
+  },
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
   },
   "packageManager": "pnpm@12.21.0"
 }

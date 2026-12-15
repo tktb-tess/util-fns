@@ -9,6 +9,8 @@
     "moduleResolution": "bundler",
     "rootDir": "./lib",
     "noEmit": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": false,

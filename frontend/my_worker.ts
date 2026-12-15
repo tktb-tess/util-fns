@@ -1,5 +1,5 @@
-import { postSuccess } from '../lib/async_worker_post';
-import type { WorkerMessage } from '../lib/async_worker';
+import { postSuccess } from "../lib/async_worker_post";
+import type { WorkerMessage } from "../lib/async_worker";
 
 self.onmessage = (ev: MessageEvent<WorkerMessage<null>>) => {
   const { id } = ev.data;

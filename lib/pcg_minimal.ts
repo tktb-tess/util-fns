@@ -1,10 +1,10 @@
-import { __set_name_to_class } from './inner_helpers';
-import { rot32 } from './math';
+import { __set_name_to_class } from "./inner_helpers";
+import { rot32 } from "./math";
 
 /** シードなし時の静的初期化定数 */
 const PCG_INITIAL_STATE = [0x853c49e6748fea9bn, 0xda3e39cb94b95bdbn] as const;
 const PCG_MULTIPLIER = 0x5851f42d4c957f2dn;
-const NAME = 'PCGMinimal';
+const NAME = "PCGMinimal";
 
 /**
  * PCG-XSH-RR (Permuted congruential generator) \
@@ -45,7 +45,7 @@ export class PCGMinimal {
   /** step inner state */
   #bump() {
     if (this.#state[0] == null || this.#state[1] == null) {
-      throw TypeError('unexpected');
+      throw TypeError("unexpected");
     }
     this.#state[0] = this.#state[0] * PCG_MULTIPLIER + this.#state[1];
   }
@@ -53,7 +53,7 @@ export class PCGMinimal {
   /** 32bit 乱数を返す (内部状態は変わらない) */
   get #value() {
     if (this.#state[0] == null || this.#state[1] == null) {
-      throw TypeError('unexpected');
+      throw TypeError("unexpected");
     }
     const prev = this.#state[0];
     const rot = Number(prev >> 59n);
@@ -77,7 +77,7 @@ export class PCGMinimal {
     /** 32bit 上限 */
     const limit = 0x100000000;
 
-    if (bound > limit) throw RangeError('`bound` exceeded limit (2^32)');
+    if (bound > limit) throw RangeError("`bound` exceeded limit (2^32)");
 
     if (bound <= 0) {
       throw RangeError(`'bound' must be positive`);
@@ -110,9 +110,7 @@ export class PCGMinimal {
       throw RangeError(`'step' must be positive`);
     }
     for (let i = 0; i < iterNum; i++) {
-      yield typeof bound === 'number'
-        ? this.getBoundedRandU32(bound)
-        : this.getRandU32();
+      yield typeof bound === "number" ? this.getBoundedRandU32(bound) : this.getRandU32();
     }
   }
 
@@ -139,7 +137,7 @@ export class PCGMinimal {
         },
         cancel: (r) => {
           clearTimeout(id);
-          console.log('stream is cancelled: ', r);
+          console.log("stream is cancelled: ", r);
         },
       },
       new ByteLengthQueuingStrategy({ highWaterMark: 1024 }),

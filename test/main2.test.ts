@@ -1,17 +1,17 @@
-import { it, describe } from 'vitest';
-import * as U from '../lib/index';
+import { it, describe } from "vitest";
+import * as U from "../lib/index";
 
 const encoder = new TextEncoder();
 const decoder = new TextDecoder(undefined, { fatal: true });
 
-describe('random performance', () => {
+describe("random performance", () => {
   const seed_p = crypto.getRandomValues(new BigUint64Array(2));
   const seed_x = crypto.getRandomValues(new BigUint64Array(4));
   const pcg = new U.PCGMinimal(seed_p);
 
   const pcg_f = U.floatRng(() => {
     const [upper, lower] = pcg.genRandU32s(2);
-    if (upper == null || lower == null) throw TypeError('!');
+    if (upper == null || lower == null) throw TypeError("!");
     return (BigInt(upper) << 32n) | BigInt(lower);
   });
 
@@ -19,7 +19,7 @@ describe('random performance', () => {
   const xosh_f = U.floatRng(() => xosh.getRandU64());
   const LIMIT = 2 ** 16;
 
-  it('PCGMinimal - u32', (ctx) => {
+  it("PCGMinimal - u32", (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = pcg.getRandU32();
       if (r < 0 || r >= 2 ** 32) {
@@ -28,7 +28,7 @@ describe('random performance', () => {
     }
   });
 
-  it('PCGMinimal - f64', (ctx) => {
+  it("PCGMinimal - f64", (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = pcg_f();
       if (r < 0 || r >= 1) {
@@ -37,7 +37,7 @@ describe('random performance', () => {
     }
   });
 
-  it('XoshiroMinimal - u64', (ctx) => {
+  it("XoshiroMinimal - u64", (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = xosh.getRandU64();
       if (r < 0n || r >= 1n << 64n) {
@@ -46,7 +46,7 @@ describe('random performance', () => {
     }
   });
 
-  it('XoshiroMinimal - f64', (ctx) => {
+  it("XoshiroMinimal - f64", (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = xosh_f();
       if (r < 0 || r >= 1) {
@@ -56,25 +56,25 @@ describe('random performance', () => {
   });
 });
 
-describe('string <-> Uint8Array', async () => {
+describe("string <-> Uint8Array", async () => {
   const bin = crypto.getRandomValues(new Uint8Array(256));
   //console.log('Uint8Array:', bin);
 
-  it('Base64', (ctx) => {
+  it("Base64", (ctx) => {
     const e = U.toBase64(bin);
     //console.log('Base64:', e);
     const a = U.fromBase64(e);
     ctx.expect(a).toStrictEqual(bin);
   });
 
-  it('Base64URL', (ctx) => {
-    const e = U.toBase64(bin, { alphabet: 'base64url', omitPadding: true });
+  it("Base64URL", (ctx) => {
+    const e = U.toBase64(bin, { alphabet: "base64url", omitPadding: true });
     //console.log('Base64URL:', e);
-    const a = U.fromBase64(e, { alphabet: 'base64url' });
+    const a = U.fromBase64(e, { alphabet: "base64url" });
     ctx.expect(a).toStrictEqual(bin);
   });
 
-  it('oct', (ctx) => {
+  it("oct", (ctx) => {
     const len = 3 * Math.ceil(bin.length / 3);
     const pad = new Uint8Array(len);
     pad.set(bin, 0);
@@ -84,7 +84,7 @@ describe('string <-> Uint8Array', async () => {
     ctx.expect(a).toStrictEqual(pad);
   });
 
-  it('BaseJuso', (ctx) => {
+  it("BaseJuso", (ctx) => {
     const e = U.toBaseJuso(bin);
     // console.log('Basejuso:', e);
     const d = U.fromBaseJuso(e);
@@ -92,16 +92,16 @@ describe('string <-> Uint8Array', async () => {
   });
 });
 
-it('compression', async (ctx) => {
+it("compression", async (ctx) => {
   const obj = [...Array(256)].map(() => Math.floor(65536 * Math.random()));
   const bin2 = encoder.encode(JSON.stringify(structuredClone(obj)));
-  const comped = await U.compress(bin2, 'gzip');
-  const deco = await U.decompress(comped, 'gzip');
+  const comped = await U.compress(bin2, "gzip");
+  const deco = await U.decompress(comped, "gzip");
   const obj2 = JSON.parse(decoder.decode(deco));
   ctx.expect(obj).toStrictEqual(obj2);
 });
 
-it('LEB128', (ctx) => {
+it("LEB128", (ctx) => {
   const cycle = 1000;
 
   for (let i = 0; i < cycle; ++i) {
@@ -112,26 +112,21 @@ it('LEB128', (ctx) => {
     const encoded = U.encodeLEB128(big);
     const decoded = U.decodeLEB128(encoded);
     if (big !== decoded) {
-      const leb = encoded.reduce(
-        (acc, cur) => acc + ' ' + cur.toString(2).padStart(8, '0'),
-        '',
-      );
-      ctx.expect.unreachable(
-        `mismatched\nbig: ${big}\ndecoded: ${decoded}\nencoded: ${leb}\n`,
-      );
+      const leb = encoded.reduce((acc, cur) => acc + " " + cur.toString(2).padStart(8, "0"), "");
+      ctx.expect.unreachable(`mismatched\nbig: ${big}\ndecoded: ${decoded}\nencoded: ${leb}\n`);
     }
   }
 });
 
-it('FixedUint8Array', (ctx) => {
-  const str = '天上天下唯我独尊';
+it("FixedUint8Array", (ctx) => {
+  const str = "天上天下唯我独尊";
   const utf8 = encoder.encode(str);
   const fixed = U.FixedUint8Array.fromBuffer(utf8.buffer, utf8.byteOffset, 24);
   ctx.expect(fixed.length).equal(24);
 });
 
-describe('sleep sort', () => {
-  it('sort correctly', async (ctx) => {
+describe("sleep sort", () => {
+  it("sort correctly", async (ctx) => {
     const arr = [700, 18, 1200, 2];
     const sorted = await U.sleepSort(arr);
 
@@ -140,12 +135,12 @@ describe('sleep sort', () => {
 });
 
 describe(`Cornacchia's algorithm`, () => {
-  it('2', (ctx) => {
+  it("2", (ctx) => {
     let a = U.cornacchia(2n);
     ctx.expect(a).toStrictEqual([1n, 1n]);
   });
 
-  it('29', (ctx) => {
+  it("29", (ctx) => {
     let a = U.cornacchia(29n);
     ctx.expect(a).toStrictEqual([5n, 2n]);
   });

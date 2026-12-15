@@ -1,4 +1,4 @@
-import { __set_name_to_class } from './inner_helpers';
+import { __set_name_to_class } from "./inner_helpers";
 
 interface NamedError<EName extends string> {
   readonly stack?: string;
@@ -6,7 +6,7 @@ interface NamedError<EName extends string> {
   readonly cause?: unknown;
 }
 
-const NAME = 'NamedError';
+const NAME = "NamedError";
 
 class NamedError<EName extends string> extends Error {
   static override readonly name = NAME;
@@ -24,7 +24,7 @@ class NamedError<EName extends string> extends Error {
       const c = this.cause;
       if (c == null) return;
       const s = `${c}`;
-      return s === '[object Object]' ? JSON.stringify(c) : s;
+      return s === "[object Object]" ? JSON.stringify(c) : s;
     })();
 
     const { errName, message, stack } = this;

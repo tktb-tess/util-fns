@@ -1,7 +1,4 @@
-/// <reference types="vitest/config" />
-import { defineConfig, type UserConfig } from 'vite';
-import dts from 'unplugin-dts/vite';
-import { resolve } from 'node:path';
+import { defineConfig } from 'vite-plus';
 
 const fileNames: readonly string[] = [
   'async_worker',
@@ -24,52 +21,21 @@ const fileNames: readonly string[] = [
   'index',
 ];
 
-export default defineConfig(async (env): Promise<UserConfig> => {
-  const { mode } = env;
-  if (mode !== 'esm' && mode !== 'iife') {
-    throw Error(`Invalid 'mode' value: ${mode}`);
-  }
-
-  switch (mode) {
-    case 'esm': {
-      return {
-        plugins: [dts({ tsconfigPath: './tsconfig.app.json' })],
-        server: {
-          port: 8000,
-        },
-        build: {
-          lib: {
-            entry: fileNames.map((name) =>
-              resolve(import.meta.dirname, `./lib/${name}.ts`),
-            ),
-            fileName: (_, entryName) => `${entryName}.js`,
-            formats: ['es'],
-          },
-          outDir: 'dist/esm',
-        },
-        test: {
-          testTimeout: 30000,
-        },
-      };
-    }
-    case 'iife': {
-      return {
-        server: {
-          port: 8000,
-        },
-        build: {
-          lib: {
-            entry: resolve(import.meta.dirname, `./lib/index.ts`),
-            fileName: () => 'bundle.min.js',
-            formats: ['iife'],
-            name: 'UtilFns',
-          },
-          outDir: 'dist/iife',
-        },
-      };
-    }
-    default: {
-      throw Error('unexpected');
-    }
-  }
+export default defineConfig((env) => {
+  return {
+    pack: {
+      entry: fileNames.map((name) => `lib/${name}.ts`),
+      dts: { tsc: { build: true } },
+      format: ['esm'],
+      outDir: 'dist/esm',
+      platform: 'neutral',
+    },
+    fmt: {
+      useTabs: false,
+      tabWidth: 2,
+      singleQuote: true,
+      sortPackageJson: true,
+      ignorePatterns: [],
+    },
+  };
 });

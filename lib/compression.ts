@@ -1,4 +1,4 @@
-import { fromBase64, toBase64 } from './base64';
+import { fromBase64, toBase64 } from "./base64";
 
 /**
  * Compress binary data
@@ -6,13 +6,8 @@ import { fromBase64, toBase64 } from './base64';
  * @param format
  * @returns
  */
-export function compress(
-  raw: Uint8Array<ArrayBuffer>,
-  format: CompressionFormat,
-) {
-  const rs = new Blob([raw])
-    .stream()
-    .pipeThrough(new CompressionStream(format));
+export function compress(raw: Uint8Array<ArrayBuffer>, format: CompressionFormat) {
+  const rs = new Blob([raw]).stream().pipeThrough(new CompressionStream(format));
   return new Response(rs).bytes();
 }
 
@@ -22,13 +17,8 @@ export function compress(
  * @param format
  * @returns
  */
-export function decompress(
-  compressed: Uint8Array<ArrayBuffer>,
-  format: CompressionFormat,
-) {
-  const rs = new Blob([compressed])
-    .stream()
-    .pipeThrough(new DecompressionStream(format));
+export function decompress(compressed: Uint8Array<ArrayBuffer>, format: CompressionFormat) {
+  const rs = new Blob([compressed]).stream().pipeThrough(new DecompressionStream(format));
   return new Response(rs).bytes();
 }
 
@@ -41,17 +31,15 @@ export function decompress(
  */
 export async function compressString(
   str: string,
-  format: CompressionFormat = 'deflate-raw',
-  encoding: 'base64' | 'base64url' = 'base64url',
+  format: CompressionFormat = "deflate-raw",
+  encoding: "base64" | "base64url" = "base64url",
 ) {
-  const st = new Blob([str])
-    .stream()
-    .pipeThrough(new CompressionStream(format));
+  const st = new Blob([str]).stream().pipeThrough(new CompressionStream(format));
   const bin = await new Response(st).bytes();
 
   return toBase64(bin, {
     alphabet: encoding,
-    omitPadding: encoding === 'base64url',
+    omitPadding: encoding === "base64url",
   });
 }
 
@@ -64,13 +52,11 @@ export async function compressString(
  */
 export function decompressString(
   compressedString: string,
-  format: CompressionFormat = 'deflate-raw',
-  encoding: 'base64' | 'base64url' = 'base64url',
+  format: CompressionFormat = "deflate-raw",
+  encoding: "base64" | "base64url" = "base64url",
 ) {
   const bin = fromBase64(compressedString, { alphabet: encoding });
 
-  const st = new Blob([bin])
-    .stream()
-    .pipeThrough(new DecompressionStream(format));
+  const st = new Blob([bin]).stream().pipeThrough(new DecompressionStream(format));
   return new Response(st).text();
 }
