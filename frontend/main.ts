@@ -21,18 +21,14 @@ Object.defineProperty(window, NAME, {
 });
 
 async function encodeJuso(txt: string) {
-  const stream = new Blob([txt])
-    .stream()
-    .pipeThrough(new CompressionStream('deflate-raw'));
+  const stream = new Blob([txt]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   const bin = await new Response(stream).bytes();
   return U.toBaseJuso(bin);
 }
 
 async function decodeJuso(juso: string) {
   const bin = U.fromBaseJuso(juso);
-  const stream = new Blob([bin])
-    .stream()
-    .pipeThrough(new DecompressionStream('deflate-raw'));
+  const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
   return new Response(stream).text();
 }
 

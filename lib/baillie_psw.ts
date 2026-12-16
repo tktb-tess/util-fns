@@ -93,12 +93,7 @@ function divBy2(x: bigint, n: bigint) {
  * @param D
  * @returns
  */
-function UVSubscript(
-  k: bigint,
-  n: bigint,
-  P: bigint,
-  D: bigint,
-): [U: bigint, V: bigint] {
+function UVSubscript(k: bigint, n: bigint, P: bigint, D: bigint): [U: bigint, V: bigint] {
   let U = 1n;
   let V = P;
   const digits = k.toString(2).slice(1);
@@ -271,21 +266,9 @@ export function getRandPrimeByBitLength(bitLength: number, fixed = false) {
   throw Error('no primes were found');
 }
 
-/**
- * worker async version of `bailliePSW()` \
- * only available in esm context
- * @param n
- */
-export async function bailliePSWAsync(n: bigint) {
-  const { getWorker } = await import('./bpsw_worker_wrap');
-  const worker = getWorker();
-  return worker.postMessage(n);
-}
-
 function findSquareRootOf1(mod: bigint) {
   const k = mod >> 1n;
-  const inSmallPrimes = () =>
-    smallPrimes.find((p) => modPow(p, k, mod) === mod - 1n);
+  const inSmallPrimes = () => smallPrimes.find((p) => modPow(p, k, mod) === mod - 1n);
 
   const inBigOdds = () => {
     const LIMIT = 1n << 20n;

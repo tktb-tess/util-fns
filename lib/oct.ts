@@ -17,10 +17,7 @@ export function toOct(bin: Uint8Array) {
     }, 0);
   });
 
-  return u24bits.reduce(
-    (acc, cur24bit) => acc + cur24bit.toString(8).padStart(8, '0'),
-    '',
-  );
+  return u24bits.reduce((acc, cur24bit) => acc + cur24bit.toString(8).padStart(8, '0'), '');
 }
 
 /**

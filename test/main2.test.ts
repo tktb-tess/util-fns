@@ -1,8 +1,7 @@
-import { it, describe } from 'vitest';
+import { it, describe } from 'vite-plus/test';
 import * as U from '../lib/index';
 
 const encoder = new TextEncoder();
-const decoder = new TextDecoder(undefined, { fatal: true });
 
 describe('random performance', () => {
   const seed_p = crypto.getRandomValues(new BigUint64Array(2));
@@ -94,10 +93,10 @@ describe('string <-> Uint8Array', async () => {
 
 it('compression', async (ctx) => {
   const obj = [...Array(256)].map(() => Math.floor(65536 * Math.random()));
-  const bin2 = encoder.encode(JSON.stringify(structuredClone(obj)));
+  const bin2 = JSON.stringify(structuredClone(obj));
   const comped = await U.compress(bin2, 'gzip');
-  const deco = await U.decompress(comped, 'gzip');
-  const obj2 = JSON.parse(decoder.decode(deco));
+  const blob = await U.decompress(comped);
+  const obj2 = JSON.parse(await blob.text());
   ctx.expect(obj).toStrictEqual(obj2);
 });
 
@@ -112,13 +111,8 @@ it('LEB128', (ctx) => {
     const encoded = U.encodeLEB128(big);
     const decoded = U.decodeLEB128(encoded);
     if (big !== decoded) {
-      const leb = encoded.reduce(
-        (acc, cur) => acc + ' ' + cur.toString(2).padStart(8, '0'),
-        '',
-      );
-      ctx.expect.unreachable(
-        `mismatched\nbig: ${big}\ndecoded: ${decoded}\nencoded: ${leb}\n`,
-      );
+      const leb = encoded.reduce((acc, cur) => acc + ' ' + cur.toString(2).padStart(8, '0'), '');
+      ctx.expect.unreachable(`mismatched\nbig: ${big}\ndecoded: ${decoded}\nencoded: ${leb}\n`);
     }
   }
 });

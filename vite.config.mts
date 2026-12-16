@@ -1,9 +1,7 @@
-/// <reference types="vitest/config" />
-import { defineConfig, type UserConfig } from 'vite';
-import dts from 'unplugin-dts/vite';
-import { resolve } from 'node:path';
+import { defineConfig, type UserConfig } from 'vite-plus';
+import type { PackUserConfig } from 'vite-plus/pack';
 
-const fileNames: readonly string[] = [
+const fileEntries: readonly string[] = [
   'async_worker',
   'async_worker_post',
   'baillie_psw',
@@ -24,52 +22,54 @@ const fileNames: readonly string[] = [
   'index',
 ];
 
-export default defineConfig(async (env): Promise<UserConfig> => {
-  const { mode } = env;
-  if (mode !== 'esm' && mode !== 'iife') {
-    throw Error(`Invalid 'mode' value: ${mode}`);
-  }
+const getFormat = (): 'esm' | 'iife' => {
+  const format = process.env['AKN_BUILD_FORMAT'];
+  return format === 'iife' ? 'iife' : 'esm';
+};
 
-  switch (mode) {
+export default defineConfig((_env): UserConfig => {
+  const format = getFormat();
+
+  const common: PackUserConfig = {
+    tsconfig: './tsconfig.app.json',
+    dts: true,
+    minify: true,
+    format,
+  };
+
+  switch (format) {
     case 'esm': {
       return {
-        plugins: [dts({ tsconfigPath: './tsconfig.app.json' })],
-        server: {
-          port: 8000,
-        },
-        build: {
-          lib: {
-            entry: fileNames.map((name) =>
-              resolve(import.meta.dirname, `./lib/${name}.ts`),
-            ),
-            fileName: (_, entryName) => `${entryName}.js`,
-            formats: ['es'],
-          },
+        server: { port: 8000 },
+        pack: {
+          ...common,
+          platform: 'neutral',
+          entry: fileEntries.map((name) => `lib/${name}.ts`),
           outDir: 'dist/esm',
         },
-        test: {
-          testTimeout: 30000,
+        fmt: {
+          useTabs: false,
+          tabWidth: 2,
+          singleQuote: true,
+          sortPackageJson: true,
+          ignorePatterns: [],
         },
       };
     }
     case 'iife': {
       return {
-        server: {
-          port: 8000,
-        },
-        build: {
-          lib: {
-            entry: resolve(import.meta.dirname, `./lib/index.ts`),
-            fileName: () => 'bundle.min.js',
-            formats: ['iife'],
+        pack: {
+          ...common,
+          format: 'umd',
+          platform: 'browser',
+          entry: 'lib/index.ts',
+          outDir: 'dist/iife',
+          outputOptions: {
+            codeSplitting: false,
             name: 'UtilFns',
           },
-          outDir: 'dist/iife',
         },
       };
-    }
-    default: {
-      throw Error('unexpected');
     }
   }
 });

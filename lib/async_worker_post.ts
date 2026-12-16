@@ -1,14 +1,13 @@
-import type {
-  WorkerSucceededResult,
-  WorkerFailedResult,
-  ID,
-} from './async_worker_type';
+import type { WorkerSucceededResult, WorkerFailedResult, ID } from './async_worker_type';
 
 const isInsideOfWorker = () =>
-  typeof window === 'undefined' &&
-  typeof self !== 'undefined' &&
-  'importScripts' in self;
+  typeof window === 'undefined' && typeof self !== 'undefined' && 'importScripts' in self;
 
+/**
+ * Must be used in Worker
+ * @param value
+ * @param id
+ */
 export function postSuccess<TRecv>(value: TRecv, id: ID) {
   if (!isInsideOfWorker()) {
     throw Error('This function must be used in Worker');
@@ -23,6 +22,11 @@ export function postSuccess<TRecv>(value: TRecv, id: ID) {
   self.postMessage(p);
 }
 
+/**
+ * Must be used in Worker
+ * @param error
+ * @param id
+ */
 export function postFailed(error: unknown, id: ID) {
   if (!isInsideOfWorker()) {
     throw Error('This function must be used in Worker');

@@ -8,7 +8,8 @@
     "types": ["vite/client"],
     "moduleResolution": "bundler",
     "rootDir": "./lib",
-    "noEmit": true,
+    "declaration": true,
+    "emitDeclarationOnly": true,
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": false,
@@ -23,7 +24,8 @@
     "noImplicitOverride": true,
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
-    "noPropertyAccessFromIndexSignature": true
+    "noPropertyAccessFromIndexSignature": true,
+    "exactOptionalPropertyTypes": true
   },
   "include": ["./lib"]
 }

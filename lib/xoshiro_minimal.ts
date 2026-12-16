@@ -34,13 +34,7 @@ export class XoshiroMinimal {
    * const betterRng = new XoshiroMinimal(seed);
    */
   constructor(seed?: BigUint64Array<ArrayBuffer>) {
-    if (
-      seed &&
-      seed[0] != null &&
-      seed[1] != null &&
-      seed[2] != null &&
-      seed[3] != null
-    ) {
+    if (seed && seed[0] != null && seed[1] != null && seed[2] != null && seed[3] != null) {
       this.#state = new BigUint64Array(4);
       this.#state[0] = seed[0];
       this.#state[1] = seed[1];
@@ -139,9 +133,7 @@ export class XoshiroMinimal {
       throw RangeError('`step` must be positive');
     }
     for (let i = 0; i < step; ++i) {
-      yield bound === undefined
-        ? this.getRandU64()
-        : this.getBoundedRandU64(bound);
+      yield bound === undefined ? this.getRandU64() : this.getBoundedRandU64(bound);
     }
   }
 
@@ -150,9 +142,7 @@ export class XoshiroMinimal {
       throw RangeError('`step` must be positive');
     }
     for (let i = 0; i < step; ++i) {
-      yield bound === undefined
-        ? this.getRandU32()
-        : this.getBoundedRandU32(bound);
+      yield bound === undefined ? this.getRandU32() : this.getBoundedRandU32(bound);
     }
   }
 

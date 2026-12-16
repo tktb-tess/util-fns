@@ -1,7 +1,4 @@
-interface FixedUint8Array<
-  B extends ArrayBufferLike,
-  N extends number,
-> extends Uint8Array<B> {
+interface FixedUint8Array<B extends ArrayBufferLike, N extends number> extends Uint8Array<B> {
   readonly length: N;
   readonly byteLength: N;
 }

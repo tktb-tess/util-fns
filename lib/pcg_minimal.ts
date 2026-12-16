@@ -110,9 +110,7 @@ export class PCGMinimal {
       throw RangeError(`'step' must be positive`);
     }
     for (let i = 0; i < iterNum; i++) {
-      yield typeof bound === 'number'
-        ? this.getBoundedRandU32(bound)
-        : this.getRandU32();
+      yield bound != null ? this.getBoundedRandU32(bound) : this.getRandU32();
     }
   }
 

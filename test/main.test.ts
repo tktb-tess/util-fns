@@ -1,4 +1,4 @@
-import { it, describe } from 'vitest';
+import { it, describe } from 'vite-plus/test';
 import * as U from '../lib/index';
 import Commas from './assets/commas.json';
 import CotecJson from './assets/conlinguistics-wiki-list-cotec.json';
@@ -46,27 +46,19 @@ describe('check toStringTag', () => {
   });
 
   it('PCGMinimal', (ctx) => {
-    ctx
-      .expect(getStringTag(U.PCGMinimal.prototype))
-      .toBe('[object PCGMinimal]');
+    ctx.expect(getStringTag(U.PCGMinimal.prototype)).toBe('[object PCGMinimal]');
   });
 
   it('XoshiroMinimal', (ctx) => {
-    ctx
-      .expect(getStringTag(U.XoshiroMinimal.prototype))
-      .toBe('[object XoshiroMinimal]');
+    ctx.expect(getStringTag(U.XoshiroMinimal.prototype)).toBe('[object XoshiroMinimal]');
   });
 
   it('NamedError', (ctx) => {
-    ctx
-      .expect(getStringTag(U.NamedError.prototype))
-      .toBe('[object NamedError]');
+    ctx.expect(getStringTag(U.NamedError.prototype)).toBe('[object NamedError]');
   });
 
   it('AsyncWorker', (ctx) => {
-    ctx
-      .expect(getStringTag(U.AsyncWorker.prototype))
-      .toBe('[object AsyncWorker]');
+    ctx.expect(getStringTag(U.AsyncWorker.prototype)).toBe('[object AsyncWorker]');
   });
 });
 

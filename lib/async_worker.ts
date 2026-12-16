@@ -8,11 +8,8 @@ import { __set_name_to_class } from './inner_helpers';
 
 const NAME = 'AsyncWorker';
 
-let count = 0n;
-
 const getId = () => {
-  const str = `${count++}`;
-  return str as ID;
+  return crypto.randomUUID() as ID;
 };
 
 export type WorkerResult<T> = WorkerSucceededResult<T> | WorkerFailedResult;
@@ -31,20 +28,17 @@ export class AsyncWorker<TPost = unknown, TRecv = unknown> {
    * @param message
    * @param options
    */
-  postMessage(
-    message: TPost,
-    options?: StructuredSerializeOptions,
-  ): Promise<TRecv> {
+  postMessage(message: TPost, options?: StructuredSerializeOptions): Promise<TRecv> {
     return new Promise<TRecv>((resolve, reject) => {
       const id = getId();
-      const controller = new AbortController();
-      const { signal } = controller;
+      const ctrlr = new AbortController();
+      const { signal } = ctrlr;
 
       const onMessage = (ev: MessageEvent<WorkerResult<TRecv>>) => {
         const res = ev.data;
         if (res.id !== id) return;
 
-        controller.abort();
+        ctrlr.abort();
 
         if (res.success) {
           resolve(res.value);
@@ -54,7 +48,7 @@ export class AsyncWorker<TPost = unknown, TRecv = unknown> {
       };
 
       const onError = (ev: ErrorEvent) => {
-        controller.abort();
+        ctrlr.abort();
         reject(ev.error);
       };
 

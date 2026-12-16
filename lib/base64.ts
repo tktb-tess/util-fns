@@ -17,9 +17,7 @@ export interface FromBase64Options {
 export function toBase64(bin: Uint8Array, options: ToBase64Options = {}) {
   const { alphabet = 'base64', omitPadding = false } = options;
 
-  let base64 = btoa(
-    bin.reduce((acc, cur) => acc + String.fromCharCode(cur), ''),
-  );
+  let base64 = btoa(bin.reduce((acc, cur) => acc + String.fromCharCode(cur), ''));
 
   if (alphabet === 'base64url') {
     base64 = base64.replaceAll('+', '-').replaceAll('/', '_');
@@ -33,8 +31,9 @@ export function toBase64(bin: Uint8Array, options: ToBase64Options = {}) {
 }
 
 const FOUR_BITS_PADDING_ALLOWED: readonly string[] = [...'AQgw'];
-const TWO_BITS_PADDING_ALLOWED: readonly string[] =
-  FOUR_BITS_PADDING_ALLOWED.concat([...'EUk0IYo4Mcs8']);
+const TWO_BITS_PADDING_ALLOWED: readonly string[] = FOUR_BITS_PADDING_ALLOWED.concat([
+  ...'EUk0IYo4Mcs8',
+]);
 
 /**
  * Polyfill for `Uint8Array.fromBase64()`

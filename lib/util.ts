@@ -31,10 +31,10 @@ export function getStringTag(obj: unknown) {
 /**
  * Returns hash of a string
  * @param str string
- * @param algorithm hash algorithm
+ * @param algorithm hash algorithm default: `SHA-256`
  * @returns hash
  */
-export async function getHash(str: string, algorithm: AlgorithmIdentifier) {
+export async function getHash(str: string, algorithm: AlgorithmIdentifier = 'SHA-256') {
   const utf8 = getTextEncoder().encode(str);
   const digest = await crypto.subtle.digest(algorithm, utf8);
   return new Uint8Array(digest);
@@ -45,15 +45,10 @@ export async function getHash(str: string, algorithm: AlgorithmIdentifier) {
  * @param URIComponent
  * @returns
  */
-export function encodeRFC3986URIComponent(
-  URIComponent: string | number | boolean,
-) {
+export function encodeRFC3986URIComponent(URIComponent: string | number | boolean) {
   const pre = encodeURIComponent(URIComponent);
 
-  return pre.replace(
-    /[!'()*]/g,
-    (letter) => `%${letter.charCodeAt(0).toString(16).toUpperCase()}`,
-  );
+  return pre.replace(/[!'()*]/g, (letter) => `%${letter.charCodeAt(0).toString(16).toUpperCase()}`);
 }
 
 /**
@@ -75,10 +70,7 @@ export function decodeRFC3986URIComponent(encodedURIComponent: string) {
  * @param delay
  * @returns
  */
-export function setTimeoutPromise<T>(
-  callback: () => T,
-  delay?: number,
-): Promise<T> {
+export function setTimeoutPromise<T>(callback: () => T, delay?: number): Promise<T> {
   return new Promise((resolve, reject) => {
     setTimeout(async () => {
       try {
@@ -146,16 +138,13 @@ export async function sleepSort(array: number[]) {
   return sorted;
 }
 
-export function createWorker(
-  onmessage: (ev: MessageEvent<unknown>) => void,
+export function createWorker<T = unknown>(
+  onmessage: (ev: MessageEvent<T>) => void,
   onerror?: (ev: ErrorEvent) => void,
 ) {
   const strMessage = `self.onmessage=${onmessage};`;
   const strError = onerror ? `self.onerror=${onerror};` : '';
-  const workerStr = `(()=>{${strMessage}${strError}})();`.replace(
-    /\s+/g,
-    '\x20',
-  );
+  const workerStr = `(()=>{${strMessage}${strError}})();`.replace(/\s+/g, '\x20');
   const dataUrl = `data:text/javascript;charset=utf-8,${encodeURIComponent(workerStr)}`;
   return new Worker(dataUrl);
 }
@@ -165,4 +154,8 @@ export function createArrayLike<T>(length: number, fill?: T) {
   Object.setPrototypeOf(arrLike, null);
   Array.prototype.fill.call(arrLike, fill);
   return arrLike;
+}
+
+export function createRecord<K extends PropertyKey, V>(): Record<K, V> {
+  return Object.create(null);
 }

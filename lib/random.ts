@@ -82,9 +82,7 @@ export function floatRng(getRandU64: () => bigint) {
     const cond = mantissa === 0n && r1 >> 63n === 1n;
 
     // 指数部の計算
-    const exponent = cond
-      ? getExponent(r1, get64) + 1n
-      : getExponent(r1, get64);
+    const exponent = cond ? getExponent(r1, get64) + 1n : getExponent(r1, get64);
 
     const { buffer } = BigUint64Array.from([(exponent << 52n) | mantissa]);
     const ans = new Float64Array(buffer)[0];
@@ -119,8 +117,7 @@ export function floatRng(getRandU64: () => bigint) {
  *
  */
 export function getRandBIByBitLength(length: number, fixed = false) {
-  if (!Number.isFinite(length))
-    throw RangeError('`length` is not a valid number');
+  if (!Number.isFinite(length)) throw RangeError('`length` is not a valid number');
   if (length <= 0) throw RangeError('`length` must be positive');
 
   const byteLen = Math.ceil(length / 8);

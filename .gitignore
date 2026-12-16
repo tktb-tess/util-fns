@@ -2,3 +2,4 @@ node_modules
 .arc
 dist
 pkg
+.vitest/
