@@ -1,14 +1,8 @@
 import { __set_name_to_class } from './inner_helpers';
 
-interface NamedError<EName extends string> {
-  readonly stack?: string;
-  readonly message: string;
-  readonly cause?: unknown;
-}
-
 const NAME = 'NamedError';
 
-class NamedError<EName extends string> extends Error {
+export class NamedError<EName extends string> extends Error {
   static override readonly name = NAME;
   readonly errName: EName;
   override readonly name: EName;
@@ -39,5 +33,3 @@ class NamedError<EName extends string> extends Error {
 }
 
 __set_name_to_class(NamedError.prototype, NAME);
-
-export { NamedError };

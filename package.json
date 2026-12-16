@@ -13,7 +13,7 @@
     "dist"
   ],
   "type": "module",
-  "browser": "./dist/iife/bundle.min.js",
+  "browser": "./dist/iife/index.umd.js",
   "exports": {
     ".": {
       "types": "./dist/esm/index.d.ts",
@@ -93,7 +93,7 @@
     }
   },
   "scripts": {
-    "dev": "vp dev -m esm",
+    "dev": "vp dev",
     "build:esm": "AKN_BUILD_FORMAT=esm vp pack",
     "build:iife": "AKN_BUILD_FORMAT=iife vp pack",
     "build": "tsc && pnpm run build:esm && pnpm run build:iife",
@@ -103,12 +103,9 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "typescript": "^6.0.3",
-    "unplugin-dts": "^1.1.2",
-    "unplugin-raw": "^0.8.0",
+    "typescript": "^7.0.2",
     "vite": "catalog:",
-    "vite-plus": "catalog:",
-    "vitest": "catalog:"
+    "vite-plus": "catalog:"
   },
   "devEngines": {
     "packageManager": {

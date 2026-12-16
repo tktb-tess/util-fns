@@ -1,6 +1,7 @@
 import { defineConfig, type UserConfig } from 'vite-plus';
+import type { PackUserConfig } from 'vite-plus/pack';
 
-const fileNames: readonly string[] = [
+const fileEntries: readonly string[] = [
   'async_worker',
   'async_worker_post',
   'baillie_psw',
@@ -21,40 +22,54 @@ const fileNames: readonly string[] = [
   'index',
 ];
 
-const getFormat = () => {
+const getFormat = (): 'esm' | 'iife' => {
   const format = process.env['AKN_BUILD_FORMAT'];
-
-  if (format === 'esm' || format === 'iife') {
-    return format;
-  }
-
-  return 'esm';
+  return format === 'iife' ? 'iife' : 'esm';
 };
 
 export default defineConfig((_env): UserConfig => {
   const format = getFormat();
 
-  const entry = format === 'esm' ? fileNames.map((name) => `lib/${name}.ts`) : ['lib/index.ts'];
-  const name = format === 'iife' ? 'UtilFns' : undefined;
-  const outDir = `dist/${format}`;
-
-  return {
-    pack: {
-      tsconfig: './tsconfig.app.json',
-      entry,
-      dts: true,
-      format: [format],
-      outDir,
-      platform: 'neutral',
-      minify: true,
-      outputOptions: { name },
-    },
-    fmt: {
-      useTabs: false,
-      tabWidth: 2,
-      singleQuote: true,
-      sortPackageJson: true,
-      ignorePatterns: [],
-    },
+  const common: PackUserConfig = {
+    tsconfig: './tsconfig.app.json',
+    dts: true,
+    minify: true,
+    format,
   };
+
+  switch (format) {
+    case 'esm': {
+      return {
+        server: { port: 8000 },
+        pack: {
+          ...common,
+          platform: 'neutral',
+          entry: fileEntries.map((name) => `lib/${name}.ts`),
+          outDir: 'dist/esm',
+        },
+        fmt: {
+          useTabs: false,
+          tabWidth: 2,
+          singleQuote: true,
+          sortPackageJson: true,
+          ignorePatterns: [],
+        },
+      };
+    }
+    case 'iife': {
+      return {
+        pack: {
+          ...common,
+          format: 'umd',
+          platform: 'browser',
+          entry: 'lib/index.ts',
+          outDir: 'dist/iife',
+          outputOptions: {
+            codeSplitting: false,
+            name: 'UtilFns',
+          },
+        },
+      };
+    }
+  }
 });

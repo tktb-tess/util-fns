@@ -1,4 +1,4 @@
-import { it, describe } from 'vitest';
+import { it, describe } from 'vite-plus/test';
 import * as U from '../lib/index';
 
 const encoder = new TextEncoder();
@@ -93,9 +93,10 @@ describe('string <-> Uint8Array', async () => {
 
 it('compression', async (ctx) => {
   const obj = [...Array(256)].map(() => Math.floor(65536 * Math.random()));
-  const bin2 = encoder.encode(JSON.stringify(structuredClone(obj)));
+  const bin2 = JSON.stringify(structuredClone(obj));
   const comped = await U.compress(bin2, 'gzip');
-  const obj2 = await U.decompress(comped, 'gzip').json();
+  const blob = await U.decompress(comped);
+  const obj2 = JSON.parse(await blob.text());
   ctx.expect(obj).toStrictEqual(obj2);
 });
 

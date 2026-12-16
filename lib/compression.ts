@@ -22,7 +22,7 @@ export function decompress(
   format: CompressionFormat = 'gzip',
 ) {
   const rs = new Blob([compressed]).stream().pipeThrough(new DecompressionStream(format));
-  return new Response(rs);
+  return new Response(rs).blob();
 }
 
 /**
@@ -61,5 +61,5 @@ export function decompressString(
   const bin = fromBase64(compressedString, { alphabet: encoding });
 
   const st = new Blob([bin]).stream().pipeThrough(new DecompressionStream(format));
-  return new Response(st);
+  return new Response(st).blob();
 }

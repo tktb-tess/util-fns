@@ -1,4 +1,4 @@
-import { it, describe } from 'vitest';
+import { it, describe } from 'vite-plus/test';
 import * as U from '../lib/index';
 import Commas from './assets/commas.json';
 import CotecJson from './assets/conlinguistics-wiki-list-cotec.json';

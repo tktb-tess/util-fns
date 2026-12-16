@@ -24,7 +24,8 @@
     "noImplicitOverride": true,
     "erasableSyntaxOnly": true,
     "noUncheckedIndexedAccess": true,
-    "noPropertyAccessFromIndexSignature": true
+    "noPropertyAccessFromIndexSignature": true,
+    "exactOptionalPropertyTypes": true
   },
   "include": ["./lib"]
 }
