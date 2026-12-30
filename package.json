@@ -102,7 +102,7 @@
     "build:iife": "AKN_FORMAT_IIFE=1 vp pack",
     "build": "pnpm run build:esm && pnpm run build:iife",
     "test": "vp test",
-    "typecheck": "tsc --noEmit",
+    "check": "tsc && vp lint",
     "pack-lib": "pnpm run build && pnpm pack --out pkg/%s.tgz",
     "prepublishOnly": "pnpm run build"
   },

@@ -30,7 +30,9 @@ jobs:
         run: pnpm i --frozen-lockfile
 
       - name: Test
-        run: pnpm test
+        run: |
+          pnpm run check
+          pnpm test
 
       - name: Publish
         run: pnpm stage publish --provenance
