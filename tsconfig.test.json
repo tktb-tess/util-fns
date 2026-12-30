@@ -1,9 +1,0 @@
-{
-  "extends": "./tsconfig.app.json",
-  "compilerOptions": {
-    "noPropertyAccessFromIndexSignature": false,
-    "rootDir": "./test"
-  },
-  "references": [{ "path": "tsconfig.app.json" }],
-  "include": ["test/**/*.test.ts"]
-}

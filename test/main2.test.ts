@@ -1,5 +1,5 @@
-import { it, describe } from 'vite-plus/test';
-import * as U from '../lib/index';
+import { describe, test } from 'vite-plus/test';
+import * as U from '../src/index';
 
 const encoder = new TextEncoder();
 
@@ -18,7 +18,7 @@ describe('random performance', () => {
   const xosh_f = U.floatRng(() => xosh.getRandU64());
   const LIMIT = 2 ** 16;
 
-  it('PCGMinimal - u32', (ctx) => {
+  test('PCGMinimal - u32', (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = pcg.getRandU32();
       if (r < 0 || r >= 2 ** 32) {
@@ -27,7 +27,7 @@ describe('random performance', () => {
     }
   });
 
-  it('PCGMinimal - f64', (ctx) => {
+  test('PCGMinimal - f64', (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = pcg_f();
       if (r < 0 || r >= 1) {
@@ -36,7 +36,7 @@ describe('random performance', () => {
     }
   });
 
-  it('XoshiroMinimal - u64', (ctx) => {
+  test('XoshiroMinimal - u64', (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = xosh.getRandU64();
       if (r < 0n || r >= 1n << 64n) {
@@ -45,7 +45,7 @@ describe('random performance', () => {
     }
   });
 
-  it('XoshiroMinimal - f64', (ctx) => {
+  test('XoshiroMinimal - f64', (ctx) => {
     for (let i = 0; i < LIMIT; ++i) {
       const r = xosh_f();
       if (r < 0 || r >= 1) {
@@ -59,21 +59,21 @@ describe('string <-> Uint8Array', async () => {
   const bin = crypto.getRandomValues(new Uint8Array(256));
   //console.log('Uint8Array:', bin);
 
-  it('Base64', (ctx) => {
+  test('Base64', (ctx) => {
     const e = U.toBase64(bin);
     //console.log('Base64:', e);
     const a = U.fromBase64(e);
     ctx.expect(a).toStrictEqual(bin);
   });
 
-  it('Base64URL', (ctx) => {
+  test('Base64URL', (ctx) => {
     const e = U.toBase64(bin, { alphabet: 'base64url', omitPadding: true });
     //console.log('Base64URL:', e);
     const a = U.fromBase64(e, { alphabet: 'base64url' });
     ctx.expect(a).toStrictEqual(bin);
   });
 
-  it('oct', (ctx) => {
+  test('oct', (ctx) => {
     const len = 3 * Math.ceil(bin.length / 3);
     const pad = new Uint8Array(len);
     pad.set(bin, 0);
@@ -83,7 +83,7 @@ describe('string <-> Uint8Array', async () => {
     ctx.expect(a).toStrictEqual(pad);
   });
 
-  it('BaseJuso', (ctx) => {
+  test('BaseJuso', (ctx) => {
     const e = U.toBaseJuso(bin);
     // console.log('Basejuso:', e);
     const d = U.fromBaseJuso(e);
@@ -91,7 +91,7 @@ describe('string <-> Uint8Array', async () => {
   });
 });
 
-it('compression', async (ctx) => {
+test('compression', async (ctx) => {
   const obj = [...Array(256)].map(() => Math.floor(65536 * Math.random()));
   const bin2 = JSON.stringify(structuredClone(obj));
   const comped = await U.compress(bin2, 'gzip');
@@ -100,7 +100,7 @@ it('compression', async (ctx) => {
   ctx.expect(obj).toStrictEqual(obj2);
 });
 
-it('LEB128', (ctx) => {
+test('LEB128', (ctx) => {
   const cycle = 1000;
 
   for (let i = 0; i < cycle; ++i) {
@@ -117,7 +117,7 @@ it('LEB128', (ctx) => {
   }
 });
 
-it('FixedUint8Array', (ctx) => {
+test('FixedUint8Array', (ctx) => {
   const str = '天上天下唯我独尊';
   const utf8 = encoder.encode(str);
   const fixed = U.FixedUint8Array.fromBuffer(utf8.buffer, utf8.byteOffset, 24);
@@ -125,7 +125,7 @@ it('FixedUint8Array', (ctx) => {
 });
 
 describe('sleep sort', () => {
-  it('sort correctly', async (ctx) => {
+  test('sort correctly', async (ctx) => {
     const arr = [700, 18, 1200, 2];
     const sorted = await U.sleepSort(arr);
 
@@ -134,12 +134,12 @@ describe('sleep sort', () => {
 });
 
 describe(`Cornacchia's algorithm`, () => {
-  it('2', (ctx) => {
+  test('2', (ctx) => {
     let a = U.cornacchia(2n);
     ctx.expect(a).toStrictEqual([1n, 1n]);
   });
 
-  it('29', (ctx) => {
+  test('29', (ctx) => {
     let a = U.cornacchia(29n);
     ctx.expect(a).toStrictEqual([5n, 2n]);
   });
