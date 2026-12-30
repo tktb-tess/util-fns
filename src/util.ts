@@ -142,8 +142,8 @@ export function createWorker<T = unknown>(
   onmessage: (ev: MessageEvent<T>) => void,
   onerror?: (ev: ErrorEvent) => void,
 ) {
-  const strMessage = `self.onmessage=${onmessage};`;
-  const strError = onerror ? `self.onerror=${onerror};` : '';
+  const strMessage = `self.onmessage=${onmessage.toString()};`;
+  const strError = onerror ? `self.onerror=${onerror.toString()};` : '';
   const workerStr = `(()=>{${strMessage}${strError}})();`.replace(/\s+/g, '\x20');
   const dataUrl = `data:text/javascript;charset=utf-8,${encodeURIComponent(workerStr)}`;
   return new Worker(dataUrl);

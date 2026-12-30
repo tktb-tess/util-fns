@@ -17,8 +17,8 @@ export class NamedError<EName extends string> extends Error {
     const cause = (() => {
       const c = this.cause;
       if (c == null) return;
-      const s = `${c}`;
-      return s === '[object Object]' ? JSON.stringify(c) : s;
+      const s = JSON.stringify(c);
+      return s === '{}' ? Object.prototype.toString.call(c) : s;
     })();
 
     const { errName, message, stack } = this;

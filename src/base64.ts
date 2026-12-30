@@ -30,8 +30,10 @@ export function toBase64(bin: Uint8Array, options: ToBase64Options = {}) {
   return base64;
 }
 
+// oxlint-disable-next-line
 const FOUR_BITS_PADDING_ALLOWED: readonly string[] = [...'AQgw'];
 const TWO_BITS_PADDING_ALLOWED: readonly string[] = FOUR_BITS_PADDING_ALLOWED.concat([
+  // oxlint-disable-next-line
   ...'EUk0IYo4Mcs8',
 ]);
 

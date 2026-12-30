@@ -84,7 +84,8 @@ export function isDeepStrictEqual(a: unknown, b: unknown) {
   }
 
   // still unavailable
-  throw TypeError(`comparing these objects is unavailable: ${a}, ${b}`, {
+  const getTag = (o: unknown) => Object.prototype.toString.call(o);
+  throw TypeError(`comparing these objects is unavailable: ${getTag(a)}, ${getTag(b)}`, {
     cause: [a, b],
   });
 }

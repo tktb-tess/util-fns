@@ -38,9 +38,8 @@ const getFormatConfig = (): PackUserConfig => {
       entry: 'src/index.ts',
       outDir: 'dist/iife',
       minify: true,
-      outputOptions: {
-        name: 'UtilFns',
-      },
+      platform: 'browser',
+      outputOptions: { name: 'UtilFns' },
     };
   }
 };
@@ -64,6 +63,7 @@ export default defineConfig((_env) => {
     lint: {
       jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
       rules: { 'vite-plus/prefer-vite-plus-imports': 'error' },
+      options: { typeAware: true, typeCheck: true },
     },
   };
 });
