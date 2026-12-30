@@ -1,10 +1,4 @@
-onlyBuiltDependencies:
-  - esbuild
-
 minimumReleaseAge: 4320
-
-allowBuilds:
-  esbuild: true
 
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
