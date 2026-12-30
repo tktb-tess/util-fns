@@ -1,6 +1,5 @@
 {
   "compilerOptions": {
-    "composite": true,
     "module": "esnext",
     "target": "es2024",
     "lib": ["es2024", "dom"],
@@ -8,7 +7,7 @@
     "types": ["vite/client", "node"],
     "moduleResolution": "bundler",
     "declaration": true,
-    "emitDeclarationOnly": true,
+    "noEmit": true,
     "resolveJsonModule": true,
     "allowJs": true,
     "checkJs": true,

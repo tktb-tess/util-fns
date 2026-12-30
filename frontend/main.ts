@@ -1,4 +1,4 @@
-import * as U from '../lib/index';
+import * as U from '../src/index';
 
 const app = document.getElementById('app');
 
